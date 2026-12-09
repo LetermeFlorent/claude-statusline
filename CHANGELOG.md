@@ -6,6 +6,7 @@ All notable changes to this project are listed here, newest first. Versions foll
 
 - The install scripts ask whether to show the RAM, the disk and the CPU, and whether the context is full or compact, when `statusline.json` is new. The answers are saved by the new `--configure` option.
 - New setting `ctx_style`: `compact` shows only the context counts with one decimal (`61.2k/200k`), without the `ctx` label or the bar.
+- On a light background, labels and numbers are drawn in near-black `#1F2328` instead of the terminal's default color, which could come out gray. `colors.ink_light` still overrides it.
 
 ## 2.5.2 - 2026-11-27
 

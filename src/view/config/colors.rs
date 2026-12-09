@@ -12,7 +12,7 @@ impl Config {
         if light {
             Colors {
                 light,
-                ink: custom("ink"),
+                ink: Some(color("ink", [31.0, 35.0, 40.0])),
                 empty: color("empty", [196.0, 200.0, 206.0]),
                 ctx_from: color("ctx_from", [61.0, 139.0, 235.0]),
             }

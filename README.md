@@ -63,7 +63,7 @@ A quota bar takes its hue from its level: the normal hue under 30%, the warning 
 
 The `ctx` bar is the exception to what follows. Below `thresholds.ctx_warn` it is blue (`colors.ctx_from_light` and `colors.ctx_from_dark`), from `thresholds.ctx_warn` it takes the orange of the machine metrics, and from `thresholds.ctx_hot` their red.
 
-Each bar is drawn in a single color, and its empty part is gray. A bar is 16 cells wide, the filled ones drawn with `━` and the empty ones with `╌`, and the percentage of a quota, of the disk or of the CPU is right-aligned after it. A value fills the cells it covers, rounded to the nearest cell, and any value above zero fills at least one. `glyphs.filled` and `glyphs.empty` change the two glyphs. When the value reaches 100%, the number is drawn in the color of its bar. Labels and numbers are bold and stay in the default color of the terminal, so they read on any background; only the bars follow the detected background. `colors.ink_light` and `colors.ink_dark` color them.
+Each bar is drawn in a single color, and its empty part is gray. A bar is 16 cells wide, the filled ones drawn with `━` and the empty ones with `╌`, and the percentage of a quota, of the disk or of the CPU is right-aligned after it. A value fills the cells it covers, rounded to the nearest cell, and any value above zero fills at least one. `glyphs.filled` and `glyphs.empty` change the two glyphs. When the value reaches 100%, the number is drawn in the color of its bar. Labels and numbers are bold. On a light background they are drawn in near-black `#1F2328`, since the default color of the terminal can come out gray there; on a dark background they keep the default color of the terminal. `colors.ink_light` and `colors.ink_dark` color them.
 
 ### When parts are hidden
 
@@ -141,7 +141,7 @@ It is read again on every refresh. Its JSON may hold `//` and `/* */` comments, 
 | `thresholds.system_warn`, `thresholds.system_hot` | `70`, `85` | percentages above which a machine metric turns to warning, then critical |
 | `palettes.5h.ok`, `.warn`, `.hot` | `#786EC8`, `#AA5AAF`, `#C83C5F` | hues of the 5-hour quota |
 | `palettes.7d.ok`, `.warn`, `.hot` | `#538977`, `#B88143`, `#B95555` | hues of the 7-day quota |
-| `colors.ink_light`, `colors.ink_dark` | not set | color of labels and numbers, on a light and on a dark background; unset, they keep the terminal's default color |
+| `colors.ink_light`, `colors.ink_dark` | `#1F2328`, not set | color of labels and numbers, on a light and on a dark background; `ink_dark` unset keeps the terminal's default color |
 | `colors.empty_light`, `colors.empty_dark` | `#C4C8CE`, `#55595F` | empty cells |
 | `colors.ctx_from_light`, `colors.ctx_from_dark` | `#3D8BEB`, `#96CDFF` | context bar below its thresholds, on a light and on a dark background |
 | `system.enabled` | `true` | `false` removes the second line |
