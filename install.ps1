@@ -258,7 +258,7 @@ $template = Join-Path $PSScriptRoot "statusline.json"
 if (Test-Path -LiteralPath $conf) { Write-Host (Get-Text config_kept) }
 else {
   if ($PSScriptRoot -and (Test-Path -LiteralPath $template)) { Copy-Item -LiteralPath $template -Destination $conf }
-  if (-not [Console]::IsInputRedirected) { Set-Options }
+  if (-not $env:CI -and [Environment]::UserInteractive -and -not [Console]::IsInputRedirected) { Set-Options }
   if (Test-Path -LiteralPath $conf) { Write-Host (Get-Text config_installed) }
 }
 Invoke-Accounts "--install"
