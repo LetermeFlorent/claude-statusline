@@ -269,7 +269,7 @@ else
   if is_repo && [ -f "$here/statusline.json" ]; then
     cp "$here/statusline.json" "$main/statusline.json"
   fi
-  if { : < /dev/tty; } 2> /dev/null; then
+  if (: < /dev/tty) 2> /dev/null; then
     ask_options
   fi
   [ -f "$main/statusline.json" ] && show config_installed
