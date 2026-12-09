@@ -9,6 +9,8 @@ bar on standard output.
   --install     adds the statusLine entry to settings.json in the account
                 folder, $CLAUDE_CONFIG_DIR or else ~/.claude
   --uninstall   removes it
+  --configure <ram,dsk,cpu|none> <full|compact>
+                picks the system metrics shown and the context style
   --demo [low|warn|hot]
                 prints a sample bar, without Claude Code, at that level
   --bench [n]   times the work alone, process start excluded
@@ -30,6 +32,8 @@ barre sur la sortie standard.
   --install     pose l'entrée statusLine dans le settings.json du dossier
                 du compte, $CLAUDE_CONFIG_DIR ou sinon ~/.claude
   --uninstall   la retire
+  --configure <ram,dsk,cpu|none> <full|compact>
+                choisit les mesures système affichées et le style du contexte
   --demo [low|warn|hot]
                 affiche un rendu d'exemple, sans Claude Code, à ce niveau
   --bench [n]   coût du travail seul, lancement du processus exclu

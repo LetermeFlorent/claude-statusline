@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here, newest first. Versions follow the `version` in Cargo.toml and the git tag of the same name.
 
+## Unreleased
+
+- The install scripts ask whether to show the RAM, the disk and the CPU, and whether the context is full or compact, when `statusline.json` is new. The answers are saved by the new `--configure` option.
+- New setting `ctx_style`: `compact` shows only the context counts with one decimal (`61.2k/200k`), without the `ctx` label or the bar.
+
 ## 2.5.2 - 2026-11-27
 
 - New bar style: a thin line of 16 cells, `━` filled and `╌` empty, one color per bar chosen by its level, with a gray empty part. The percentage of a quota, of the disk and of the CPU is right-aligned after the bar. The decimals are shown as in 2.5.1.

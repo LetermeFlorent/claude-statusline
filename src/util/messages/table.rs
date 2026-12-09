@@ -24,6 +24,10 @@ pub const DECIMAL_POINT: Text = Text::new(".", ",");
 pub const UNIT_BILLION: Text = Text::new("B", "Md");
 pub const UNKNOWN_ARGUMENT: Text =
     Text::new("unknown argument: {}\n{}", "argument inconnu : {}\n{}");
+pub const BAD_CONFIGURE: Text = Text::new(
+    "--configure expects the metrics (ram,dsk,cpu or none) then the context style (full or compact)\n",
+    "--configure attend les mesures (ram,dsk,cpu ou none) puis le style du contexte (full ou compact)\n",
+);
 pub const BAD_BENCH_COUNT: Text = Text::new(
     "--bench expects a whole number above 0, got: {}\n",
     "--bench attend un nombre entier supérieur à 0, reçu : {}\n",

@@ -17,7 +17,7 @@ use alloc::format;
 use alloc::string::String;
 use alloc::vec::Vec;
 use bench::{bench, bench_runs};
-use install::{install, uninstall};
+use install::{configure, install, uninstall};
 use paths::{config_path, load_config};
 use persist::{load_state, save_state};
 use preview::show_demo;
@@ -64,6 +64,10 @@ pub fn main(args: Vec<String>) -> i32 {
             0
         }
         Some("--check") => check::run(config_path()),
+        Some("--configure") => configure(
+            args.get(2).map(String::as_str),
+            args.get(3).map(String::as_str),
+        ),
         Some("--install") => install(),
         Some("--uninstall") => uninstall(),
         Some("--update") => update::run(),

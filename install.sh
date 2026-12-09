@@ -76,6 +76,14 @@ show() {
     fr.account_kept) text="compte laissé tel quel : $2" ;;
     en.account_missing) text="account folder not found, skipped: $2" ;;
     fr.account_missing) text="dossier de compte introuvable, ignoré : $2" ;;
+    en.ask_ram) text="show RAM use? [Y/n] " ;;
+    fr.ask_ram) text="afficher la RAM ? [O/n] " ;;
+    en.ask_dsk) text="show disk use? [Y/n] " ;;
+    fr.ask_dsk) text="afficher le disque ? [O/n] " ;;
+    en.ask_cpu) text="show CPU use? [Y/n] " ;;
+    fr.ask_cpu) text="afficher le CPU ? [O/n] " ;;
+    en.ask_ctx) text="context: full (bar and label) or compact (only 12.3k/200k)? [F/c] " ;;
+    fr.ask_ctx) text="contexte : complet (barre et nom) ou réduit (seulement 12,3k/200k) ? [C/r] " ;;
     en.done) text="done, restart Claude Code" ;;
     fr.done) text="terminé, relancez Claude Code" ;;
     en.usage) text="usage: sh install.sh [--uninstall]" ;;
@@ -86,6 +94,29 @@ show() {
     fr.uninstalled) text="statusLine retirée des comptes, le programme et statusline.json sont toujours là" ;;
   esac
   printf '%s\n' "$text"
+}
+
+ask() {
+  show "$1" | tr -d '\n' > /dev/tty
+  IFS= read -r answer < /dev/tty || answer=""
+  case "$answer" in
+    [NnRr]*) return 1 ;;
+  esac
+  case "$language.$1.$answer" in
+    en.ask_ctx.[Cc]*) return 1 ;;
+  esac
+  return 0
+}
+
+ask_options() {
+  metrics=""
+  for m in ram dsk cpu; do
+    if ask "ask_$m"; then metrics="$metrics,$m"; fi
+  done
+  metrics=${metrics#,}
+  ctx=full
+  ask ask_ctx || ctx=compact
+  "$bin_dir/statusline" --configure "${metrics:-none}" "$ctx" > /dev/null 2>&1 || true
 }
 
 flag=--install
@@ -233,9 +264,14 @@ show copied "$bin_dir/statusline"
 
 if [ -f "$main/statusline.json" ]; then
   show config_kept
-elif is_repo && [ -f "$here/statusline.json" ]; then
-  cp "$here/statusline.json" "$main/statusline.json"
-  show config_installed
+else
+  if is_repo && [ -f "$here/statusline.json" ]; then
+    cp "$here/statusline.json" "$main/statusline.json"
+  fi
+  if { : < /dev/tty; } 2> /dev/null; then
+    ask_options
+  fi
+  [ -f "$main/statusline.json" ] && show config_installed
 fi
 
 each_account

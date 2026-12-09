@@ -1,7 +1,9 @@
+mod configure;
 mod edit;
 mod plugin;
 mod repair;
 
+pub(in crate::cli::app) use configure::configure;
 pub(in crate::cli::app) use edit::{add_line, remove_line};
 #[cfg(test)]
 pub(in crate::cli::app) use plugin::{folder as plugin_folder, write as write_plugin};

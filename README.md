@@ -133,6 +133,7 @@ It is read again on every refresh. Its JSON may hold `//` and `/* */` comments, 
 | `glyphs.filled`, `glyphs.empty` | `━`, `╌` | filled cell, empty cell |
 | `auto_compact_marker` | `ª` | auto-compact threshold marker, drawn dimmed right before `ctx`; empty to hide it |
 | `cold_cache_marker` | `false` | `true` adds `cold` (`froid` in French) after the `ctx` text when Claude Code reports `prompt_cache.warm` as `false`, meaning the next request will not reuse the prompt cache |
+| `ctx_style` | `full` | `compact`, in any case, shows only the context counts with one decimal (`61.2k/200k`), without the `ctx` label or the bar |
 | `effort_style` | `gradient` | `flat`, in any case, draws the effort in a single hue |
 | `segments.ctx`, `segments.5h`, `segments.7d`, `segments.spend`, `segments.model` | `true` | `false` hides the segment |
 | `thresholds.ctx_warn`, `thresholds.ctx_hot` | `70`, `90` | percentages from which the context bar turns orange, then red (the bar is blue below) |
@@ -166,6 +167,7 @@ The program is installed in `~/.claude/bin`, as `statusline.exe` on Windows and 
 | `--theme` | prints the background in use, `light` or `dark`, and on a second line where that choice came from |
 | `--language` | prints the language of the messages, `fr` or `en`; the install scripts ask for it |
 | `--check` | lists the mistakes in `statusline.json` with their line and column, and exits with code 1 when there is one (see [Settings](#settings)) |
+| `--configure <metrics> <style>` | sets `system.metrics` and `system.enabled` from a comma list of `ram`, `dsk` and `cpu` (`none` turns the second line off), and `ctx_style` to `full` or `compact`, in `statusline.json`; the install scripts call it with the answers to their questions |
 | `--install` | writes the `statusLine` block into the `settings.json` of the current account and turns on the subagent rows plugin (see [INSTALL.md](INSTALL.md)) |
 | `--uninstall` | removes that block |
 | `--update` | installs the latest release when it is newer (see below) |

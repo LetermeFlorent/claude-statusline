@@ -25,6 +25,10 @@ $texts = @{
   account_kept = "account left as is: {0}", "compte laissé tel quel : {0}"
   account_missing = "account folder not found, skipped: {0}", "dossier de compte introuvable, ignoré : {0}"
   command_replaced = "command replaced for {0} (was: {1})", "commande remplacée pour {0} (était : {1})"
+  ask_ram = "show RAM use? [Y/n]", "afficher la RAM ? [O/n]"
+  ask_dsk = "show disk use? [Y/n]", "afficher le disque ? [O/n]"
+  ask_cpu = "show CPU use? [Y/n]", "afficher le CPU ? [O/n]"
+  ask_ctx = "context: full (bar and label) or compact (only 12.3k/200k)? [F/c]", "contexte : complet (barre et nom) ou réduit (seulement 12,3k/200k) ? [C/r]"
   done = "done, restart Claude Code", "terminé, relancez Claude Code"
   no_program = "program not found: {0}. Nothing was changed, remove the statusLine block of each account by hand.", "programme introuvable : {0}. Rien n'a été modifié, retirez à la main le bloc statusLine de chaque compte."
   uninstalled = "statusLine removed from the accounts, the program and statusline.json are still there", "statusLine retirée des comptes, le programme et statusline.json sont toujours là"
@@ -236,9 +240,26 @@ $asked = Get-BinaryLanguage $exe
 if ($asked) { $language = $asked; $french = $language -eq "fr" }
 Write-Host (Get-Text copied $exe)
 
+function Test-Answer([string]$key) {
+  $answer = "$(Read-Host (Get-Text $key))".Trim()
+  if ($answer -match '^[NnRr]') { return $false }
+  if (-not $french -and $key -eq "ask_ctx" -and $answer -match '^[Cc]') { return $false }
+  return $true
+}
+function Set-Options {
+  $metrics = @("ram", "dsk", "cpu") | Where-Object { Test-Answer "ask_$_" }
+  $list = if ($metrics) { $metrics -join "," } else { "none" }
+  $ctx = if (Test-Answer "ask_ctx") { "full" } else { "compact" }
+  & $exe --configure $list $ctx 2>$null | Out-Null
+}
+
 $conf = Join-Path $main "statusline.json"
 $template = Join-Path $PSScriptRoot "statusline.json"
 if (Test-Path -LiteralPath $conf) { Write-Host (Get-Text config_kept) }
-elseif (Test-Path -LiteralPath $template) { Copy-Item -LiteralPath $template -Destination $conf; Write-Host (Get-Text config_installed) }
+else {
+  if ($PSScriptRoot -and (Test-Path -LiteralPath $template)) { Copy-Item -LiteralPath $template -Destination $conf }
+  if (-not [Console]::IsInputRedirected) { Set-Options }
+  if (Test-Path -LiteralPath $conf) { Write-Host (Get-Text config_installed) }
+}
 Invoke-Accounts "--install"
 Write-Host (Get-Text done)

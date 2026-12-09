@@ -1,6 +1,6 @@
 use super::*;
 
-const ALL: [&Text; 51] = [
+const ALL: [&Text; 52] = [
     &BENCH_SUMMARY,
     &BENCH_STATE,
     &BENCH_CONFIG,
@@ -32,6 +32,7 @@ const ALL: [&Text; 51] = [
     &NO_EXE,
     &INSTALLED,
     &CONFIG_WRITTEN,
+    &BAD_CONFIGURE,
     &RESTART,
     &NO_SETTINGS,
     &NOTHING_TO_REMOVE,
