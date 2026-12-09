@@ -50,11 +50,11 @@ fn colour(data: &Data, anchor: &str) -> String {
 #[test]
 fn quota_colour_follows_the_rounded_value() {
     assert_eq!(
-        colour(&quota_data(89.96), "5h"),
+        colour(&quota_data(89.5), "5h"),
         colour(&quota_data(90.0), "5h")
     );
     assert_ne!(
-        colour(&quota_data(89.94), "5h"),
+        colour(&quota_data(89.4), "5h"),
         colour(&quota_data(90.0), "5h")
     );
 }

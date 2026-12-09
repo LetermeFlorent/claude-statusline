@@ -1,10 +1,10 @@
 use super::Out;
 use crate::messages;
-use crate::render::text::{quota_text, reset_text, tenth};
+use crate::render::text::{pct_text, reset_text, whole};
 use crate::render::Quota;
 
 const LABEL_FIELD: usize = 3;
-const QUOTA_FIELD: usize = 6;
+const QUOTA_FIELD: usize = 4;
 
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum QuotaWindow {
@@ -36,13 +36,13 @@ impl Out<'_> {
         }
         self.line.push(' ');
         let color = match quota.pct {
-            Some(p) if tenth(p) >= self.cfg.quota_hot => palette.hot,
-            Some(p) if tenth(p) >= self.cfg.quota_warn => palette.warn,
+            Some(p) if whole(p) >= self.cfg.quota_hot => palette.hot,
+            Some(p) if whole(p) >= self.cfg.quota_warn => palette.warn,
             _ => palette.ok,
         };
         let last = self.bar(quota.pct, color);
         self.line.push(' ');
-        self.percent(&quota_text(quota.pct), QUOTA_FIELD, quota.pct, last);
+        self.percent(&pct_text(quota.pct), QUOTA_FIELD, quota.pct, last);
         if !self.layout.resets {
             return;
         }

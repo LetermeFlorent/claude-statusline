@@ -20,10 +20,6 @@ const MAX_RESET_SECS: f64 = (MAX_RESET_DAYS * DAY) as f64;
 pub const MAX_LABEL_CHARS: usize = 48;
 const BIDI_CONTROLS: [RangeInclusive<u32>; 2] = [0x202A..=0x202E, 0x2066..=0x2069];
 
-pub fn tenth(p: f64) -> f64 {
-    num::round(num::clamp(p, 0.0, MAX_PERCENT) * TENTHS) / TENTHS
-}
-
 pub fn whole(p: f64) -> f64 {
     num::round(num::clamp(p, 0.0, MAX_PERCENT))
 }
@@ -32,14 +28,6 @@ pub fn pct_text(p: Option<f64>) -> String {
     match p {
         Some(p) if p.is_finite() => format!("{}%", whole(p) as u64),
         _ => String::from("--%"),
-    }
-}
-
-pub fn quota_text(p: Option<f64>) -> String {
-    match p.filter(|p| p.is_finite()).map(tenth) {
-        Some(t) if t == num::round(t) => format!("{}%", t as u64),
-        Some(t) => format!("{}%", decimal(t)),
-        None => String::from("--%"),
     }
 }
 

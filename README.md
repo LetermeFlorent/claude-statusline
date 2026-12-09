@@ -3,7 +3,7 @@
 A status line for Claude Code on Windows, Linux and macOS. It takes two lines: the first follows the session (context, 5-hour and 7-day quotas, model and effort), the second follows the machine (RAM, disk activity, CPU).
 
 ```
-ctx ━━━━━╌╌╌╌╌╌╌╌╌╌╌ 340k/1M | 5h  ━━━━━━╌╌╌╌╌╌╌╌╌╌    36% 3h29m | 7d  ━━━━━━━━━━╌╌╌╌╌╌    61% 3d16h | Opus 5:max
+ctx ━━━━━╌╌╌╌╌╌╌╌╌╌╌ 340k/1M | 5h  ━━━━━━╌╌╌╌╌╌╌╌╌╌  36% 3h29m | 7d  ━━━━━━━━━━╌╌╌╌╌╌  61% 3d16h | Opus 5:max
 ram ━━━━━━━━━━━━╌╌╌╌ 11.3/15.3G | C: ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌   2% | cpu ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌   8%
 ```
 
@@ -42,7 +42,7 @@ Both scripts set up the bar in `.claude`, in every `.claude-compte*` folder and 
 The first line chains four segments separated by `|`, always in this order:
 
 - `ctx`: how full the context is. The text gives the tokens used over the window size (`340k/1M`), the percentage alone when Claude Code does not send both, or `--%` with no data at all. The bar runs from light blue to deep blue, then turns orange from 70% and red from 90%, the same two hues as the machine metrics (see [Bar colors](#bar-colors)).
-- `5h`: the 5-hour quota as a percentage, then the time left before it resets (`3h29m`, or `45m` under an hour). With no known reset time it shows `--` in that place.
+- `5h`: the 5-hour quota as a whole percentage, then the time left before it resets (`3h29m`, or `45m` under an hour). With no known reset time it shows `--` in that place.
 - `7d`: the weekly quota, with the time before the reset in days and hours past one day (`3d16h`).
 - `spend`: shown in place of `5h` and `7d` when the session JSON holds only `rate_limits.spend_limit`, as it does behind a Claude apps gateway. It reads like a quota: the percentage of the spend limit used, then the time before its period resets (`dépense` in French).
 - the model, followed by `:` and the effort level. The effort letters are drawn in a gradient, with a hue of their own: green for `low`, yellow for `medium`, orange for `high`, red for `xhigh`, magenta for `max`, and cyan for any other value. When the line is too narrow for the effort, the model name takes its colors instead. `auto` takes the hue of `low`, and `ultracode` shows as `ultracode(+workflows)`. The model name is cut before its first parenthesis: `Opus 4 (1M context)` becomes `Opus 4`.
