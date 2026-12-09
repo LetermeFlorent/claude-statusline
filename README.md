@@ -3,7 +3,7 @@
 A status line for Claude Code on Windows, Linux and macOS. It takes two lines: the first follows the session (context, 5-hour and 7-day quotas, model and effort), the second follows the machine (RAM, disk activity, CPU).
 
 ```
-ctx ━━━━━╌╌╌╌╌╌╌╌╌╌╌ 340k/1M | 5h  ━━━━━━╌╌╌╌╌╌╌╌╌╌ 36% 3h29m | 7d  ━━━━━━━━━━╌╌╌╌╌╌ 61% 3d16h | Opus 5:max
+ctx ━━━━━╌╌╌╌╌╌╌╌╌╌╌ 340k/1M | 5h ━━━━━━╌╌╌╌╌╌╌╌╌╌ 36% 3h29m | 7d ━━━━━━━━━━╌╌╌╌╌╌ 61% 3d16h | Opus 5:max
 ram ━━━━━━━━━━━━╌╌╌╌ 11.3/15.3G | C: ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 2% | cpu ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 8%
 ```
 

@@ -3,8 +3,6 @@ use crate::messages;
 use crate::render::text::{pct_text, reset_text, whole};
 use crate::render::Quota;
 
-const LABEL_FIELD: usize = 3;
-
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum QuotaWindow {
     FiveHour,
@@ -30,9 +28,6 @@ impl Out<'_> {
         };
         let quota = quota.unwrap_or_default();
         self.label(window.label());
-        for _ in window.label().chars().count()..LABEL_FIELD {
-            self.line.push(' ');
-        }
         self.line.push(' ');
         let color = match quota.pct {
             Some(p) if whole(p) >= self.cfg.quota_hot => palette.hot,
