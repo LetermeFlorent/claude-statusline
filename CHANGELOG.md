@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here, newest first. Versions follow the `version` in Cargo.toml and the git tag of the same name.
 
-## Unreleased
+## 2.6.0 - 2026-12-09
 
 - The install scripts ask whether to show the RAM, the disk and the CPU, and whether the context is full or compact, when `statusline.json` is new. The answers are saved by the new `--configure` option.
 - New setting `ctx_style`: `compact` shows only the context counts with one decimal (`61.2k/200k`), without the `ctx` label or the bar.
