@@ -209,7 +209,7 @@ jobs:
           echo "$first" | grep -Eq '5h .*36% 3h(29|30)m'
           echo "$first" | grep -Eq '7d .*61% 3d1[67]h'
           echo "$first" | grep -Eq 'Opus 5:max'
-          ram=$(echo "$last" | sed -En 's/.*ram .* ([0-9]+\.[0-9])\/([0-9]+\.[0-9])G.*/\1 \2/p')
+          ram=$(echo "$last" | sed -En 's/.*ram .* ([0-9]+(\.[0-9])?)\/([0-9]+(\.[0-9])?)G.*/\1 \3/p')
           [ -n "$ram" ] || { echo "ram value missing"; exit 1; }
           echo "$last" | grep -Eq 'cpu .* [0-9]+%' || { echo "cpu value missing"; exit 1; }
           used=${ram% *}
