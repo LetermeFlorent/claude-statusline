@@ -4,7 +4,6 @@ use crate::render::text::{pct_text, reset_text, whole};
 use crate::render::Quota;
 
 const LABEL_FIELD: usize = 3;
-const QUOTA_FIELD: usize = 4;
 
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum QuotaWindow {
@@ -42,7 +41,7 @@ impl Out<'_> {
         };
         let last = self.bar(quota.pct, color);
         self.line.push(' ');
-        self.percent(&pct_text(quota.pct), QUOTA_FIELD, quota.pct, last);
+        self.value(&pct_text(quota.pct), quota.pct, last);
         if !self.layout.resets {
             return;
         }

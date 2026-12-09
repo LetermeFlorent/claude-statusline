@@ -5,14 +5,12 @@ use crate::render::text::{decimal, pct_text, whole, PERCENT_SCALE};
 use crate::render::SysValue;
 use alloc::string::String;
 
-const SYS_FIELD: usize = 4;
-
 pub(in crate::view::render) const GIB: f64 = 1_073_741_824.0;
 
 impl Out<'_> {
     pub(super) fn system(&mut self, reading: &SysValue) {
         let cfg = self.cfg;
-        let (name, palette, pct, text, field) = match reading.metric {
+        let (name, palette, pct, text) = match reading.metric {
             Metric::Ram => {
                 let pct = reading
                     .ram
@@ -23,21 +21,19 @@ impl Out<'_> {
                         .with(&[&decimal((total - available) / GIB), &decimal(total / GIB)]),
                     _ => pct_text(None),
                 };
-                (String::from("ram"), cfg.pal_ram, pct, text, 0)
+                (String::from("ram"), cfg.pal_ram, pct, text)
             }
             Metric::Io => (
                 cfg.disk_label(),
                 cfg.pal_dsk,
                 reading.pct,
                 pct_text(reading.pct),
-                SYS_FIELD,
             ),
             Metric::Cpu => (
                 String::from("cpu"),
                 cfg.pal_cpu,
                 reading.pct,
                 pct_text(reading.pct),
-                SYS_FIELD,
             ),
         };
         self.label(&name);
@@ -49,6 +45,6 @@ impl Out<'_> {
         };
         let last = self.bar(pct, color);
         self.line.push(' ');
-        self.percent(&text, field, pct, last);
+        self.value(&text, pct, last);
     }
 }

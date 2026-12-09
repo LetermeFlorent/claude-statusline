@@ -4,7 +4,7 @@ All notable changes to this project are listed here, newest first. Versions foll
 
 ## 2.6.1 - 2026-12-09
 
-- The quota percentages are whole numbers again, and their colors follow the shown value. The space kept before them shrinks to fit `100%`, so they sit right after the bar.
+- The quota percentages are whole numbers again, and their colors follow the shown value. Every percentage, of a quota, of the disk or of the CPU, now follows its bar after a single space, with no padding.
 
 ## 2.6.0 - 2026-12-09
 

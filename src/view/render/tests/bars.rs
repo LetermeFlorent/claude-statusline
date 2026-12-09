@@ -10,11 +10,11 @@ fn quota_bar_levels() {
     assert_eq!(
         levels,
         [
-            "[b]5h[/]  [#55595f]╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌[/]   [b]0%[/] [b]--[/][/]\n",
-            "[b]5h[/]  [#aa5aaf]━━━━━━━━[#55595f]╌╌╌╌╌╌╌╌[/]  [b]50%[/] [b]--[/][/]\n",
-            "[b]5h[/]  [#c83c5f]━━━━━━━━━━━━━[#55595f]╌╌╌[/]  [b]80%[/] [b]--[/][/]\n",
+            "[b]5h[/]  [#55595f]╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌[/] [b]0%[/] [b]--[/][/]\n",
+            "[b]5h[/]  [#aa5aaf]━━━━━━━━[#55595f]╌╌╌╌╌╌╌╌[/] [b]50%[/] [b]--[/][/]\n",
+            "[b]5h[/]  [#c83c5f]━━━━━━━━━━━━━[#55595f]╌╌╌[/] [b]80%[/] [b]--[/][/]\n",
             "[b]5h[/]  [#c83c5f]━━━━━━━━━━━━━━━━[/] [b][#c83c5f]100%[/] [b]--[/][/]\n",
-            "[b]5h[/]  [#55595f]╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌[/]  [b]--%[/] [b]--[/][/]\n",
+            "[b]5h[/]  [#55595f]╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌[/] [b]--%[/] [b]--[/][/]\n",
         ]
     );
 }
@@ -48,7 +48,7 @@ fn a_bar_fills_one_sixteenth_per_cell_and_one_cell_at_least() {
 }
 
 #[test]
-fn the_percentage_is_right_aligned_after_the_bar() {
+fn the_percentage_follows_the_bar_after_one_space() {
     let at = |pct| glyphs(&quota_only(Some(pct)));
     let bar = |full: usize| {
         format!(
@@ -57,8 +57,8 @@ fn the_percentage_is_right_aligned_after_the_bar() {
             "\u{254C}".repeat(16 - full)
         )
     };
-    assert_eq!(at(52.3), format!("5h  {}  52% --\n", bar(8)));
-    assert_eq!(at(5.0), format!("5h  {}   5% --\n", bar(1)));
+    assert_eq!(at(52.3), format!("5h  {} 52% --\n", bar(8)));
+    assert_eq!(at(5.0), format!("5h  {} 5% --\n", bar(1)));
     assert_eq!(at(100.0), format!("5h  {} 100% --\n", bar(16)));
 }
 

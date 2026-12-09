@@ -3,8 +3,8 @@
 A status line for Claude Code on Windows, Linux and macOS. It takes two lines: the first follows the session (context, 5-hour and 7-day quotas, model and effort), the second follows the machine (RAM, disk activity, CPU).
 
 ```
-ctx ━━━━━╌╌╌╌╌╌╌╌╌╌╌ 340k/1M | 5h  ━━━━━━╌╌╌╌╌╌╌╌╌╌  36% 3h29m | 7d  ━━━━━━━━━━╌╌╌╌╌╌  61% 3d16h | Opus 5:max
-ram ━━━━━━━━━━━━╌╌╌╌ 11.3/15.3G | C: ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌   2% | cpu ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌   8%
+ctx ━━━━━╌╌╌╌╌╌╌╌╌╌╌ 340k/1M | 5h  ━━━━━━╌╌╌╌╌╌╌╌╌╌ 36% 3h29m | 7d  ━━━━━━━━━━╌╌╌╌╌╌ 61% 3d16h | Opus 5:max
+ram ━━━━━━━━━━━━╌╌╌╌ 11.3/15.3G | C: ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 2% | cpu ━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 8%
 ```
 
 It is a small Rust program with no runtime dependencies: its only library, used to check the signature of updates, is built into the binary. Claude Code runs it every 3 seconds through the `statusLine` setting: it reads the session JSON on standard input, writes the bar on standard output and exits. A refresh takes a few milliseconds, most of it process start-up, and the binary weighs from 200 to 700 KB depending on the system: [Size and speed](#size-and-speed) gives the figures and says what each one measures. The program can update itself from the GitHub releases, an option that is on by default and installs only releases whose signature checks out. The technical details (terminal detection, state file format, environment variables, build and CI) are in the [technical reference](docs/reference.md). When the bar does not show or shows something odd, start with the [troubleshooting list](INSTALL.md#troubleshooting).
@@ -63,7 +63,7 @@ A quota bar takes its hue from its level: the normal hue under 30%, the warning 
 
 The `ctx` bar is the exception to what follows. Below `thresholds.ctx_warn` it is blue (`colors.ctx_from_light` and `colors.ctx_from_dark`), from `thresholds.ctx_warn` it takes the orange of the machine metrics, and from `thresholds.ctx_hot` their red.
 
-Each bar is drawn in a single color, and its empty part is gray. A bar is 16 cells wide, the filled ones drawn with `━` and the empty ones with `╌`, and the percentage of a quota, of the disk or of the CPU is right-aligned after it. A value fills the cells it covers, rounded to the nearest cell, and any value above zero fills at least one. `glyphs.filled` and `glyphs.empty` change the two glyphs. When the value reaches 100%, the number is drawn in the color of its bar. Labels and numbers are bold. On a light background they are drawn in near-black `#1F2328`, since the default color of the terminal can come out gray there; on a dark background they keep the default color of the terminal. `colors.ink_light` and `colors.ink_dark` color them.
+Each bar is drawn in a single color, and its empty part is gray. A bar is 16 cells wide, the filled ones drawn with `━` and the empty ones with `╌`, and the percentage of a quota, of the disk or of the CPU follows it after one space. A value fills the cells it covers, rounded to the nearest cell, and any value above zero fills at least one. `glyphs.filled` and `glyphs.empty` change the two glyphs. When the value reaches 100%, the number is drawn in the color of its bar. Labels and numbers are bold. On a light background they are drawn in near-black `#1F2328`, since the default color of the terminal can come out gray there; on a dark background they keep the default color of the terminal. `colors.ink_light` and `colors.ink_dark` color them.
 
 ### When parts are hidden
 

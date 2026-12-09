@@ -31,17 +31,4 @@ impl Out<'_> {
         };
         self.strong(text, color);
     }
-
-    pub(super) fn percent(
-        &mut self,
-        text: &str,
-        field: usize,
-        pct: Option<f64>,
-        last: Option<Rgb>,
-    ) {
-        for _ in text.chars().count()..field {
-            self.line.push(' ');
-        }
-        self.value(text, pct, last);
-    }
 }
