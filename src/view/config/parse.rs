@@ -18,6 +18,7 @@ impl Config {
             marker: String::from("\u{AA}"),
             effort_flat: false,
             seg_ctx: true,
+            ctx_compact: false,
             seg_5h: true,
             seg_7d: true,
             seg_spend: true,

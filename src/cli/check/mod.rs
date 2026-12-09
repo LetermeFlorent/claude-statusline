@@ -6,7 +6,7 @@ mod walk;
 
 pub use walk::problems;
 
-use crate::config::{BACKGROUND_NAMES, EFFORT_NAMES, METRIC_NAMES};
+use crate::config::{BACKGROUND_NAMES, CTX_STYLE_NAMES, EFFORT_NAMES, METRIC_NAMES};
 use crate::messages;
 use crate::os::{self, Contents};
 use alloc::format;
@@ -67,6 +67,7 @@ fn expected(kind: &Kind) -> String {
         Kind::Object(_) => messages::EXPECTED_OBJECT,
         Kind::Background => return one_of(&BACKGROUND_NAMES),
         Kind::Effort => return one_of(&EFFORT_NAMES),
+        Kind::CtxStyle => return one_of(&CTX_STYLE_NAMES),
         Kind::Metric => return one_of(&METRIC_NAMES),
     };
     String::from(text.text())

@@ -1,4 +1,4 @@
-use super::names::{background_word, by_name, EFFORT_NAMES};
+use super::names::{background_word, by_name, CTX_STYLE_NAMES, EFFORT_NAMES};
 use super::Config;
 use crate::json::Value;
 use crate::num;
@@ -41,7 +41,7 @@ const NUMBERS: [Number; 7] = [
     (&["thresholds", "system_hot"], |c, v| c.sys_hot = v),
 ];
 
-const TEXTS: [Text; 6] = [
+const TEXTS: [Text; 7] = [
     (&["terminal_background"], |c, v| {
         c.light_override = background_word(v)
     }),
@@ -50,6 +50,9 @@ const TEXTS: [Text; 6] = [
     (&["auto_compact_marker"], |c, v| c.marker = printable(v)),
     (&["effort_style"], |c, v| {
         c.effort_flat = by_name(&EFFORT_NAMES, v) == Some(true)
+    }),
+    (&["ctx_style"], |c, v| {
+        c.ctx_compact = by_name(&CTX_STYLE_NAMES, v) == Some(true)
     }),
     (&["system", "disk_path"], disk_path),
 ];

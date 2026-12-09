@@ -1,7 +1,7 @@
 use super::Out;
 use crate::config::{Rgb, HOT_SYS, WARN_SYS};
 use crate::messages;
-use crate::render::text::{pct_text, tokens, whole, PERCENT_SCALE};
+use crate::render::text::{pct_text, tokens, tokens_tenth, whole, PERCENT_SCALE};
 use crate::render::Data;
 use alloc::format;
 
@@ -27,13 +27,18 @@ impl Out<'_> {
             let marker = self.cfg.marker.clone();
             self.faint(&marker);
         }
-        self.label("ctx");
-        self.line.push(' ');
-        let last = self.ctx_bar(pct);
-        self.line.push(' ');
+        let compact = self.cfg.ctx_compact;
+        let mut last = None;
+        if !compact {
+            self.label("ctx");
+            self.line.push(' ');
+            last = self.ctx_bar(pct);
+            self.line.push(' ');
+        }
+        let short = if compact { tokens_tenth } else { tokens };
         let text = match (denom, used) {
             (Some(denom), Some(used)) => {
-                format!("{}/{}", tokens(used as u64), tokens(denom as u64))
+                format!("{}/{}", short(used as u64), short(denom as u64))
             }
             _ => pct_text(pct),
         };

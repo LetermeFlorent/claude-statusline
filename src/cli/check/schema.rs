@@ -1,4 +1,4 @@
-use crate::config::{by_name, hex, BACKGROUND_NAMES, EFFORT_NAMES, METRIC_NAMES};
+use crate::config::{by_name, hex, BACKGROUND_NAMES, CTX_STYLE_NAMES, EFFORT_NAMES, METRIC_NAMES};
 use crate::json::Value;
 
 #[derive(Debug, PartialEq)]
@@ -9,6 +9,7 @@ pub enum Kind {
     Color,
     Background,
     Effort,
+    CtxStyle,
     Metric,
     List(&'static Kind),
     Object(Keys),
@@ -33,6 +34,7 @@ pub const SETTINGS: Keys = &[
     ("auto_compact_marker", Kind::Text),
     ("effort_style", Kind::Effort),
     ("cold_cache_marker", Kind::Flag),
+    ("ctx_style", Kind::CtxStyle),
     (
         "segments",
         Kind::Object(&[
@@ -98,6 +100,10 @@ impl Kind {
             Kind::Effort => value
                 .str()
                 .and_then(|s| by_name(&EFFORT_NAMES, s))
+                .is_some(),
+            Kind::CtxStyle => value
+                .str()
+                .and_then(|s| by_name(&CTX_STYLE_NAMES, s))
                 .is_some(),
             Kind::Metric => value
                 .str()

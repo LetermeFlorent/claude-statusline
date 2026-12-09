@@ -48,6 +48,14 @@ pub(super) fn decimal(value: f64) -> String {
 }
 
 pub fn tokens(count: u64) -> String {
+    scaled_tokens(count, 1.0)
+}
+
+pub fn tokens_tenth(count: u64) -> String {
+    scaled_tokens(count, TENTHS)
+}
+
+fn scaled_tokens(count: u64, steps: f64) -> String {
     let count = count.min(MAX_TOKENS);
     if count < UNIT_STEP {
         return format!("{}", count);
@@ -59,9 +67,12 @@ pub fn tokens(count: u64) -> String {
         (LARGEST_TOKEN_UNIT, messages::UNIT_BILLION.text()),
     ];
     for (size, unit) in units {
-        let rounded = num::round(amount / size) as u64;
-        if rounded < UNIT_STEP || size == LARGEST_TOKEN_UNIT {
-            return format!("{}{}", rounded, unit);
+        let rounded = num::round(amount / size * steps) / steps;
+        if rounded < THOUSAND || size == LARGEST_TOKEN_UNIT {
+            if rounded == num::round(rounded) {
+                return format!("{}{}", rounded as u64, unit);
+            }
+            return format!("{}{}", decimal(rounded), unit);
         }
     }
     format!("{}", count)

@@ -9,6 +9,7 @@ pub const BACKGROUND_NAMES: [(&str, bool); 4] = [
     ("sombre", false),
 ];
 pub const EFFORT_NAMES: [(&str, bool); 2] = [("gradient", false), ("flat", true)];
+pub const CTX_STYLE_NAMES: [(&str, bool); 2] = [("full", false), ("compact", true)];
 pub const METRIC_NAMES: [(&str, Metric); 4] = [
     ("ram", Metric::Ram),
     ("io", Metric::Io),

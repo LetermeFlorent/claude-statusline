@@ -13,7 +13,9 @@ mod tests;
 mod types;
 
 pub use hex::{hex, hex_text};
-pub use names::{background_word, by_name, BACKGROUND_NAMES, EFFORT_NAMES, METRIC_NAMES};
+pub use names::{
+    background_word, by_name, BACKGROUND_NAMES, CTX_STYLE_NAMES, EFFORT_NAMES, METRIC_NAMES,
+};
 pub use palettes::{HOT_SYS, WARN_SYS};
 pub use types::{Colors, Metric, Palette, Rgb};
 
@@ -32,6 +34,7 @@ pub struct Config {
     pub marker: String,
     pub effort_flat: bool,
     pub seg_ctx: bool,
+    pub ctx_compact: bool,
     pub seg_5h: bool,
     pub seg_7d: bool,
     pub seg_spend: bool,
