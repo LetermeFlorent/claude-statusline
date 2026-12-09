@@ -62,6 +62,16 @@ fn system_percent_is_a_whole_number() {
 }
 
 #[test]
+fn memory_under_a_gigabyte_reads_in_megabytes() {
+    use crate::render::line::{memory, used_memory, GIB};
+    assert_eq!(memory(512.0 * 1_048_576.0), "512M");
+    assert_eq!(memory(GIB), "1G");
+    assert_eq!(memory(2.26 * GIB), "2.3G");
+    assert_eq!(used_memory(512.0 * 1_048_576.0, 8.0 * GIB), "512M");
+    assert_eq!(used_memory(2.26 * GIB, 8.0 * GIB), "2.3");
+}
+
+#[test]
 fn a_zero_decimal_is_dropped() {
     use crate::render::text::decimal;
     assert_eq!(decimal(16.0), "16");

@@ -57,7 +57,7 @@ fn french_bar_units_are_french() {
     assert!(text.contains("7j"), "{}", text);
     assert!(text.contains("2j07h"), "{}", text);
     assert!(text.contains("55h33min"), "{}", text);
-    assert!(text.contains("11,3/15,3Go"), "{}", text);
+    assert!(text.contains("11,3/15,3G"), "{}", text);
     assert!(text.contains("maj"), "{}", text);
     assert!(!text.contains("7d") && !text.contains("update"), "{}", text);
 }
