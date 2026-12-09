@@ -2,6 +2,10 @@
 
 All notable changes to this project are listed here, newest first. Versions follow the `version` in Cargo.toml and the git tag of the same name.
 
+## 2.6.2 - 2026-12-09
+
+- The memory reads `G` in French too, instead of `Go`, and a value under 1 GiB reads in MiB (`512M/8G`).
+
 ## 2.6.1 - 2026-12-09
 
 - The quota percentages are whole numbers again, and their colors follow the shown value. Every percentage, of a quota, of the disk or of the CPU, now follows its bar after a single space, with no padding.
