@@ -2,6 +2,10 @@
 
 All notable changes to this project are listed here, newest first. Versions follow the `version` in Cargo.toml and the git tag of the same name.
 
+## 2.6.3 - 2026-12-09
+
+- A single space between the `5h` and `7d` labels and their bar, as between the bar and its percentage.
+
 ## 2.6.2 - 2026-12-09
 
 - The memory reads `G` in French too, instead of `Go`, and a value under 1 GiB reads in MiB (`512M/8G`).
