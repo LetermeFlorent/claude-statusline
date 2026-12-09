@@ -98,12 +98,9 @@ show() {
 
 ask() {
   show "$1" | tr -d '\n' > /dev/tty
-  IFS= read -r answer < /dev/tty || answer=""
-  case "$answer" in
-    [NnRr]*) return 1 ;;
-  esac
+  IFS= read -r answer < /dev/tty || return 2
   case "$language.$1.$answer" in
-    en.ask_ctx.[Cc]*) return 1 ;;
+    *.*.[NnRr]* | en.ask_ctx.[Cc]*) return 1 ;;
   esac
   return 0
 }
@@ -111,11 +108,15 @@ ask() {
 ask_options() {
   metrics=""
   for m in ram dsk cpu; do
-    if ask "ask_$m"; then metrics="$metrics,$m"; fi
+    ask "ask_$m" && r=0 || r=$?
+    [ "$r" = 2 ] && return 0
+    [ "$r" = 0 ] && metrics="$metrics,$m"
   done
   metrics=${metrics#,}
+  ask ask_ctx && r=0 || r=$?
+  [ "$r" = 2 ] && return 0
   ctx=full
-  ask ask_ctx || ctx=compact
+  [ "$r" = 1 ] && ctx=compact
   "$bin_dir/statusline" --configure "${metrics:-none}" "$ctx" > /dev/null 2>&1 || true
 }
 
