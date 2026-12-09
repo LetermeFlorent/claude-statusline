@@ -2,6 +2,10 @@
 
 All notable changes to this project are listed here, newest first. Versions follow the `version` in Cargo.toml and the git tag of the same name.
 
+## 2.6.1 - 2026-12-09
+
+- The quota percentages are whole numbers again, and their colors follow the shown value. The space kept before them shrinks to fit `100%`, so they sit right after the bar.
+
 ## 2.6.0 - 2026-12-09
 
 - The install scripts ask whether to show the RAM, the disk and the CPU, and whether the context is full or compact, when `statusline.json` is new. The answers are saved by the new `--configure` option.
