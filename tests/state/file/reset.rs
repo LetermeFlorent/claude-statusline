@@ -39,12 +39,12 @@ fn a_reset_window_shows_zero_not_the_stored_value() {
 }
 
 #[test]
-fn a_fractional_percentage_shows_one_decimal() {
+fn a_fractional_percentage_shows_a_whole_number() {
     let home = Home::new("reset-fraction");
     let text = shown(&home, "en", "12.34", now() + FIVE_HOURS);
-    assert_eq!(five_hour(&text), "12.3%");
+    assert_eq!(five_hour(&text), "12%");
     let text = shown(&home, "fr", "25.3", now() + FIVE_HOURS);
-    assert_eq!(five_hour(&text), "25,3%");
+    assert_eq!(five_hour(&text), "25%");
 }
 
 #[test]
