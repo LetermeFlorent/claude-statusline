@@ -32,7 +32,9 @@ pub fn pct_text(p: Option<f64>) -> String {
 }
 
 pub(super) fn decimal(value: f64) -> String {
-    format!("{:.1}", value).replace('.', messages::DECIMAL_POINT.text())
+    let text = format!("{:.1}", value);
+    let text = text.strip_suffix(".0").unwrap_or(&text);
+    text.replace('.', messages::DECIMAL_POINT.text())
 }
 
 pub fn tokens(count: u64) -> String {
@@ -57,9 +59,6 @@ fn scaled_tokens(count: u64, steps: f64) -> String {
     for (size, unit) in units {
         let rounded = num::round(amount / size * steps) / steps;
         if rounded < THOUSAND || size == LARGEST_TOKEN_UNIT {
-            if rounded == num::round(rounded) {
-                return format!("{}{}", rounded as u64, unit);
-            }
             return format!("{}{}", decimal(rounded), unit);
         }
     }

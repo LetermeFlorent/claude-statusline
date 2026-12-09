@@ -60,3 +60,11 @@ fn system_percent_is_a_whole_number() {
     assert_eq!(pct_text(Some(12.5)), "13%");
     assert_eq!(pct_text(None), "--%");
 }
+
+#[test]
+fn a_zero_decimal_is_dropped() {
+    use crate::render::text::decimal;
+    assert_eq!(decimal(16.0), "16");
+    assert_eq!(decimal(15.96), "16");
+    assert_eq!(decimal(1.74), "1.7");
+}

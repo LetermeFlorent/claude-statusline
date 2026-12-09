@@ -49,7 +49,7 @@ The first line chains four segments separated by `|`, always in this order:
 
 The second line shows three machine metrics:
 
-- `ram`: memory used over total memory, in GiB with one decimal. Used memory is the total minus the available memory. On Linux, a cgroup v2 memory limit below the memory of the machine, as in a container, becomes the total, and the used memory is then what the group uses minus its inactive file cache.
+- `ram`: memory used over total memory, in GiB with one decimal, dropped when it is 0 (`1.7/8G`). Used memory is the total minus the available memory. On Linux, a cgroup v2 memory limit below the memory of the machine, as in a container, becomes the total, and the used memory is then what the group uses minus its inactive file cache.
 - the disk, labelled with its drive letter on Windows (`C:`) and `dsk` elsewhere: the share of time since the previous refresh during which the disk had at least one read or write in progress. macOS has no such counter, so there the bar adds up the time each request spent in progress, over every disk: requests served at the same time add up, and the bar can reach 100% on a disk that is not saturated.
 - `cpu`: processor load since the previous refresh. On Linux, time spent waiting on I/O does not count as load.
 

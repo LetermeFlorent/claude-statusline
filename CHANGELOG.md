@@ -5,6 +5,7 @@ All notable changes to this project are listed here, newest first. Versions foll
 ## 2.6.1 - 2026-12-09
 
 - The quota percentages are whole numbers again, and their colors follow the shown value. Every percentage, of a quota, of the disk or of the CPU, now follows its bar after a single space, with no padding.
+- The memory and the compact context drop a decimal that is 0 (`8G`, `200k`).
 
 ## 2.6.0 - 2026-12-09
 
